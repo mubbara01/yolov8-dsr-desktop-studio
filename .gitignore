@@ -24,8 +24,9 @@ desktop_app/outputs/*
 !desktop_app/outputs/.gitkeep
 *.log
 
-# Local media files (avoid committing large videos)
+# Local media files (avoid committing large videos, except compact sample clips)
 *.mp4
+!samples/sample_videos/*.mp4
 *.avi
 *.mov
 *.mkv

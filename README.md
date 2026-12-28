@@ -60,6 +60,10 @@ yolov8-dsr-desktop-studio/
 ├── README_DEPLOY.md                     # Deployment, portability & packaging guide
 ├── LICENSE                              # MIT License (+ CC BY 4.0 dataset note)
 ├── .gitignore                           # Excludes build/, dist/, outputs/, *.pt, .venv/
+├── samples/
+│   ├── README.md                        # Sample media descriptions & class coverage
+│   ├── sample_videos/                   # Compact H.264 demo clips (ready for quick testing)
+│   └── sample_images/                   # 6 multi-object scenes covering all 16/16 classes
 └── desktop_app/
     ├── bottle_pose_gui.py               # v2.0 Tkinter Studio GUI (Homepage, Webcam, Fullscreen, Auto-Save)
     ├── realtime_bottle_pose2.py         # Core detection, 3D localization & 4K HUD engine
@@ -123,13 +127,28 @@ Outputs `desktop_app\dist\YOLOv8_DSR_Studio\YOLOv8_DSR_Studio.exe`. Copy or zip 
 
 ---
 
+## Sample Media (`samples/`)
+
+Ready-to-use test clips and images are included directly in the repository so you can test the Desktop Studio immediately after cloning:
+
+<p align="center">
+  <img src="samples/sample_images/sample_02_tabletop_frame.jpg" alt="Sample Tabletop Beverage Scene" width="640" />
+</p>
+
+- **`samples/sample_videos/`** — 2 compact H.264 MP4 clips (`960×540`, ~`15 FPS`, ~`10 s` each, `8.7 MB` and `9.6 MB`, **12 detections** on midpoint frames).
+- **`samples/sample_images/`** — 6 crisp multi-object scenes (2 `1280×720` video frames + 4 `640×640` held-out test-split images) detecting **9–13 objects each** and collectively covering all **16/16 classes**.
+
+See [`samples/README.md`](samples/README.md) for full details.
+
+---
+
 ## Standalone CLI Engine
 
 You can also run the core detection & 4K HUD engine directly from the command line:
 
 ```bash
 cd desktop_app
-python realtime_bottle_pose2.py --video "path/to/video.mp4" --skip 2 --conf 0.35
+python realtime_bottle_pose2.py --video "../samples/sample_videos/sample_02_tabletop_demo.mp4" --skip 2 --conf 0.35
 ```
 
 Add `--no_record` to disable automatic MP4 recording.
